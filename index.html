@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="left-rail" aria-label="主导航">
+        <div class="rail-top">
+          <button class="icon-btn brand-orbit" aria-label="品牌">
+            <span class="orbit orbit-a"></span>
+            <span class="orbit orbit-b"></span>
+          </button>
+          <button class="icon-btn active" aria-label="通知">
+            <span class="badge">3</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4a6 6 0 0 0-6 6v2.73l-1.28 2.57A1 1 0 0 0 5.62 17h12.76a1 1 0 0 0 .9-1.7L18 12.73V10a6 6 0 0 0-6-6Zm0 16a3 3 0 0 0 2.82-2H9.18A3 3 0 0 0 12 20Z" />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="概览">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7v7H4zm9 0h7v11h-7zM4 13h7v7H4zm9 13h7v-7h-7z" transform="translate(0 -2)" />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="广告">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8l-4 4V6Zm4 4h6v2H9V10Zm0-4h6v2H9V6Z" />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="受众">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 11a4 4 0 1 0-2.86-6.8A5.99 5.99 0 0 1 15 8.5c0 .9-.2 1.76-.56 2.5H16Zm-8 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.33 0-6 1.67-6 4v2h12v-2c0-2.33-2.67-4-6-4Zm8 0c-.7 0-1.37.08-2 .22 1.2.87 2 2.06 2 3.78v2h6v-2c0-2.33-2.67-4-6-4Z" />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="报告">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h11l3 3v15H5V3Zm2 4v10h10V9h-3V6H7Zm2 6h2v2H9v-2Zm3-4h2v6h-2V9Z" />
+            </svg>
+          </button>
+        </div>
+        <div class="rail-bottom">
+          <button class="icon-btn soft" aria-label="帮助">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 17a1.2 1.2 0 1 1 1.2-1.2A1.2 1.2 0 0 1 12 19Zm1.59-7.41-.82.58A1.5 1.5 0 0 0 12 13.4V14h-2v-.78a2.7 2.7 0 0 1 1.14-2.2l1.14-.84a1.56 1.56 0 1 0-2.46-1.26H7.82a3.56 3.56 0 1 1 5.77 2.67Z" />
+            </svg>
+          </button>
+          <button class="icon-btn soft" aria-label="设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m19.43 12.98 1.34-1.04-1.3-2.25-1.68.33a6.6 6.6 0 0 0-1.14-.66l-.24-1.7H13.8l-.24 1.7c-.4.15-.78.36-1.14.6l-1.68-.27-1.3 2.25 1.34 1.04c-.03.21-.05.42-.05.64s.02.43.05.64l-1.34 1.04 1.3 2.25 1.68-.28c.35.25.73.46 1.14.61l.24 1.7h2.61l.24-1.7c.41-.15.79-.36 1.14-.61l1.68.28 1.3-2.25-1.34-1.04c.03-.21.05-.42.05-.64s-.02-.43-.05-.64ZM12.5 15.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="center-shell">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="brand-title">
+              <span class="brand-title-main">广告系列</span>
+            </div>
+            <button class="account-chip" id="accountChip" type="button">
+              <span class="account-avatar">🖼️</span>
+              <span class="account-name" id="accountNameDisplay"></span>
+              <span class="account-id" id="accountIdDisplay"></span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m5 7 5 6 5-6H5Z" />
+              </svg>
+            </button>
+            <button class="score-chip" type="button">100</button>
+            <button class="dropdown-chip" type="button">机会分数</button>
+          </div>
+          <div class="topbar-right">
+            <span class="status-text">更新时间：刚刚</span>
+            <button class="ghost-btn square" type="button" aria-label="刷新">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.36 6.64A9 9 0 1 0 21 13h-2a7 7 0 1 1-2.05-4.95L14 11h7V4l-2.64 2.64Z" />
+              </svg>
+            </button>
+            <button class="ghost-btn" type="button">检查并发布</button>
+            <button class="ghost-btn square" type="button" aria-label="更多">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
+              </svg>
+            </button>
+            <button class="profile-btn" type="button">Q</button>
+          </div>
+        </header>
+
+        <main class="workspace">
+          <section class="action-strip">
+            <div class="action-strip-left">
+              <button class="switch-chip active" type="button">全部广告</button>
+              <button class="switch-chip" type="button">正在投放的广告</button>
+              <button class="switch-chip" type="button">操作</button>
+              <button class="switch-chip" type="button">投放过</button>
+              <button class="switch-chip" type="button">查看更多</button>
+            </div>
+            <button class="primary-btn" id="createPrimaryBtn" type="button">创建视图</button>
+          </section>
+
+          <section class="filter-strip">
+            <button class="tag-chip active" type="button">筛选 1 条广告</button>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 4a6 6 0 1 0 3.87 10.58l4.77 4.77 1.41-1.41-4.77-4.77A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" />
+              </svg>
+              <input id="searchInput" type="text" placeholder="搜索以按如下条件筛选：名称、编号或指标" />
+            </div>
+          </section>
+
+          <section class="board-card">
+            <div class="entity-tabs">
+              <button class="entity-tab active" data-entity="campaigns" type="button">
+                <span class="entity-icon"></span>
+                <span>广告系列</span>
+              </button>
+              <button class="entity-tab" data-entity="adSets" type="button">
+                <span class="entity-icon"></span>
+                <span>广告组</span>
+              </button>
+              <button class="entity-tab" data-entity="ads" type="button">
+                <span class="entity-icon"></span>
+                <span>广告</span>
+              </button>
+            </div>
+
+            <div class="toolbar-row">
+              <div class="toolbar-left">
+                <button class="success-btn" id="createRowBtn" type="button">+ 创建</button>
+                <button class="toolbar-btn" id="duplicateRowBtn" type="button">复制</button>
+                <button class="toolbar-btn" id="editRowBtn" type="button">编辑</button>
+                <button class="toolbar-btn" type="button">A/B 测试</button>
+                <button class="toolbar-btn" type="button">更多</button>
+              </div>
+              <div class="toolbar-right">
+                <button class="toolbar-btn compact" type="button">列：表现与点击</button>
+                <button class="toolbar-btn compact" type="button">细分条件</button>
+                <button class="toolbar-btn square" type="button" aria-label="筛选">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16v2H4zm3 5h10v2H7zm3 5h4v2h-4z" />
+                  </svg>
+                </button>
+                <button class="toolbar-btn square" type="button" aria-label="导出">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13 5v7.17l2.59-2.58L17 11l-5 5-5-5 1.41-1.41L11 12.17V5h2Zm-7 12h12v2H6v-2Z" />
+                  </svg>
+                </button>
+                <button class="toolbar-btn compact" type="button">2024年1月1日 - 2026年2月28日</button>
+              </div>
+            </div>
+
+            <div class="table-shell">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="check-col"><input id="selectAll" type="checkbox" /></th>
+                    <th class="toggle-col">关/开</th>
+                    <th>名称</th>
+                    <th>投放</th>
+                    <th>操作</th>
+                    <th>归因设置</th>
+                    <th>成效</th>
+                    <th>覆盖人数</th>
+                    <th>频次</th>
+                    <th>单次成效费用</th>
+                    <th>预算</th>
+                    <th>已花费金额</th>
+                    <th>结束日</th>
+                    <th>展示次数</th>
+                    <th>千次展示费用</th>
+                    <th>链接点击量</th>
+                    <th>单次链接点击费用</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="rowCountLabel">0 个广告系列的成效</span>
+              <span class="info-dot">i</span>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <aside class="right-rail" aria-label="侧边功能区">
+        <button class="dark-icon-btn" type="button" aria-label="统计">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19V9h3v10H5Zm5 0V5h3v14h-3Zm5 0v-7h3v7h-3Z" />
+          </svg>
+        </button>
+        <button class="dark-icon-btn" type="button" aria-label="编辑">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4 17.25 9.06-9.06 2.75 2.75L6.75 20H4v-2.75Zm12.61-10.86 1-1a1.5 1.5 0 0 1 2.12 0l.88.88a1.5 1.5 0 0 1 0 2.12l-1 1-3-3Z" />
+          </svg>
+        </button>
+        <button class="dark-icon-btn" type="button" aria-label="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m19.43 12.98 1.34-1.04-1.3-2.25-1.68.33a6.6 6.6 0 0 0-1.14-.66l-.24-1.7H13.8l-.24 1.7c-.4.15-.78.36-1.14.6l-1.68-.27-1.3 2.25 1.34 1.04c-.03.21-.05.42-.05.64s.02.43.05.64l-1.34 1.04 1.3 2.25 1.68-.28c.35.25.73.46 1.14.61l.24 1.7h2.61l.24-1.7c.41-.15.79-.36 1.14-.61l1.68.28 1.3-2.25-1.34-1.04c.03-.21.05-.42.05-.64s-.02-.43-.05-.64ZM12.5 15.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
+          </svg>
+        </button>
+      </aside>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop"></div>
+    <div class="modal hidden" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">编辑</h2>
+        <button class="ghost-btn square" id="closeModalBtn" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m18.3 5.71-1.41-1.42L12 9.17 7.11 4.29 5.7 5.71 10.59 10.6 5.7 15.49l1.41 1.41L12 12l4.89 4.9 1.41-1.41-4.88-4.89 4.88-4.89Z" />
+          </svg>
+        </button>
+      </div>
+      <form id="editorForm" class="modal-form">
+        <div class="modal-grid" id="editorFields"></div>
+        <div class="modal-actions">
+          <button class="toolbar-btn" id="cancelEditBtn" type="button">取消</button>
+          <button class="primary-btn" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
